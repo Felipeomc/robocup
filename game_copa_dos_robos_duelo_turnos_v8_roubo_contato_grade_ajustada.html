@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Copa dos Robôs - Duelo por Turnos</title>
+<style>
+*{box-sizing:border-box;user-select:none}body{margin:0;font-family:Arial,sans-serif;color:#f8fafc;background:radial-gradient(circle at 10% 10%,rgba(56,189,248,.22),transparent 28%),radial-gradient(circle at 88% 18%,rgba(239,68,68,.16),transparent 30%),linear-gradient(135deg,#050816,#0f172a 60%,#1e1b4b);overflow-x:hidden}.strip{height:7px;background:linear-gradient(90deg,#38bdf8,#2563eb,#a855f7,#ef4444,#facc15,#22c55e)}.shell{width:min(1200px,calc(100% - 22px));margin:14px auto 28px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;margin-bottom:12px}.card,.boardWrap,.panel{background:rgba(15,23,42,.9);border:1px solid rgba(148,163,184,.24);border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.3);padding:16px}.kicker{display:inline-flex;gap:8px;align-items:center;padding:7px 12px;border-radius:999px;border:1px solid rgba(56,189,248,.36);background:rgba(56,189,248,.12);color:#bae6fd;font-size:13px;font-weight:900;margin-bottom:8px}h1{margin:2px 0 8px;font-size:clamp(30px,5vw,52px);line-height:1;letter-spacing:-1.4px;background:linear-gradient(90deg,#f8fafc,#a5f3fc,#fecaca,#fde68a);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{margin:0;color:#cbd5e1;font-size:15px;line-height:1.48}.scoreboard{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}.teamScore{background:rgba(30,41,59,.78);border:1px solid rgba(148,163,184,.18);border-radius:18px;padding:13px;text-align:center}.teamScore.blue{border-color:rgba(56,189,248,.45)}.teamScore.red{border-color:rgba(239,68,68,.45)}.teamScore strong{display:block;font-size:34px}.teamScore span{font-size:13px;font-weight:900}.versus{font-size:24px;font-weight:900;color:#facc15}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{border:1px solid rgba(148,163,184,.25);background:#111827;color:#e5e7eb;padding:10px 13px;border-radius:999px;font-weight:900;cursor:pointer}.tab.active{border-color:#38bdf8;background:linear-gradient(90deg,rgba(56,189,248,.22),rgba(168,85,247,.18))}.btn{border:0;border-radius:14px;padding:12px 16px;font-size:15px;font-weight:900;color:white;background:#2563eb;cursor:pointer;box-shadow:0 10px 20px rgba(0,0,0,.2)}.btn:hover{filter:brightness(1.08)}.green{background:#16a34a}.orange{background:#f97316}.gray{background:#475569}.redBtn{background:#dc2626}.game{display:grid;grid-template-columns:1.12fr .88fr;gap:14px}.mission{background:rgba(2,6,23,.62);border:1px solid rgba(56,189,248,.2);border-radius:18px;padding:12px 14px;line-height:1.38;color:#e2e8f0;margin-bottom:12px}.turnBox{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding:12px;border-radius:18px;background:rgba(2,6,23,.58);border:1px solid rgba(148,163,184,.2)}.turnBadge{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;font-weight:900}.turnBadge.blue{background:rgba(37,99,235,.23);border:1px solid rgba(56,189,248,.45)}.turnBadge.red{background:rgba(239,68,68,.22);border:1px solid rgba(239,68,68,.45)}.turnInfo{color:#cbd5e1;font-size:13px;font-weight:800}.board{position:relative;width:100%;aspect-ratio:9/6;min-height:410px;border-radius:24px;overflow:hidden;background:linear-gradient(90deg,rgba(255,255,255,.07) 2px,transparent 2px),linear-gradient(rgba(255,255,255,.07) 2px,transparent 2px),repeating-linear-gradient(90deg,#116b32 0 72px,#16823b 72px 144px);background-size:calc(100%/var(--cols)) 100%,100% calc(100%/var(--rows)),auto;border:3px solid rgba(226,232,240,.25);box-shadow:inset 0 0 0 4px rgba(255,255,255,.07)}.board:before{content:"";position:absolute;left:50%;top:0;height:100%;width:3px;transform:translateX(-50%);background:rgba(255,255,255,.22)}.circle{position:absolute;left:50%;top:50%;width:18%;aspect-ratio:1;border:3px solid rgba(255,255,255,.22);border-radius:50%;transform:translate(-50%,-50%)}.thing{position:absolute;left:calc((var(--x) + .5)*100%/var(--cols));top:calc((var(--y) + .5)*100%/var(--rows));width:calc(68%/var(--cols));aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center;z-index:4;transition:left .28s,top .28s,transform .28s;box-sizing:border-box}.robot{border-radius:20%;border:3px solid rgba(224,242,254,.88);box-shadow:0 0 18px rgba(56,189,248,.35);position:relative;overflow:visible}.robot.blue{background:linear-gradient(135deg,#38bdf8,#1d4ed8)}.robot.red{background:linear-gradient(135deg,#fb7185,#991b1b)}.robot.active{box-shadow:0 0 24px rgba(250,204,21,.75),0 0 0 4px rgba(250,204,21,.22)}.robot:before{content:"🤖";font-size:clamp(20px,3.2vw,34px);transform:rotate(calc(-1*var(--rot)));z-index:2}.robot:after{content:"";position:absolute;right:-9px;top:50%;transform:translateY(-50%);width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:14px solid #facc15;filter:drop-shadow(0 0 6px rgba(250,204,21,.85));z-index:3}.dir-E{--rot:0deg;transform:translate(-50%,-50%) rotate(0deg)}.dir-S{--rot:90deg;transform:translate(-50%,-50%) rotate(90deg)}.dir-W{--rot:180deg;transform:translate(-50%,-50%) rotate(180deg)}.dir-N{--rot:270deg;transform:translate(-50%,-50%) rotate(270deg)}.ball{border-radius:50%;width:calc(52%/var(--cols));z-index:6;background:radial-gradient(circle at 32% 28%,#fff,#e5e7eb 48%,#111827 49%,#111827 55%,#fff 56%);border:2px solid #111827;box-shadow:0 4px 10px rgba(0,0,0,.35)}.ball.carried{box-shadow:0 0 16px rgba(250,204,21,.75)}.carry-ball{position:absolute;right:-2px;top:50%;transform:translate(28%,-50%);width:46%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#e5e7eb 48%,#111827 49%,#111827 55%,#fff 56%);border:2px solid #111827;box-shadow:0 0 14px rgba(250,204,21,.85);z-index:5;pointer-events:none}.goal{position:absolute;top:calc(var(--y1)*100%/var(--rows));height:calc(var(--h)*100%/var(--rows));width:calc(72%/var(--cols));z-index:1;border:4px solid #facc15;background:rgba(250,204,21,.15);box-shadow:0 0 18px rgba(250,204,21,.45)}.goal.left{left:0;border-left:0;border-radius:0 16px 16px 0;border-color:#38bdf8;background:rgba(56,189,248,.16);box-shadow:0 0 18px rgba(56,189,248,.55)}.goal.right{right:0;border-right:0;border-radius:16px 0 0 16px;border-color:#ef4444;background:rgba(239,68,68,.16);box-shadow:0 0 18px rgba(239,68,68,.55)}.goal:after{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:clamp(18px,2.7vw,32px);font-weight:900;text-align:center;text-shadow:0 2px 4px rgba(0,0,0,.7)}.goal.left:after{content:"🥅";color:#bae6fd}.goal.right:after{content:"🥅";color:#fecaca}.obstacle{border-radius:16px;background:linear-gradient(135deg,#334155,#0f172a);border:3px solid rgba(203,213,225,.45);z-index:3}.obstacle:before{content:"🚧";font-size:clamp(20px,3vw,32px)}.trace{position:absolute;left:calc((var(--x) + .5)*100%/var(--cols));top:calc((var(--y) + .5)*100%/var(--rows));width:calc(28%/var(--cols));aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:rgba(250,204,21,.8);z-index:2;animation:fade 1.5s forwards}@keyframes fade{to{opacity:.15;transform:translate(-50%,-50%) scale(.55)}}.shot{position:absolute;height:4px;background:#facc15;box-shadow:0 0 16px rgba(250,204,21,.9);transform-origin:left center;z-index:8;border-radius:999px;animation:shot .55s forwards}@keyframes shot{to{opacity:0;filter:blur(3px)}}.panelTitle{font-size:20px;font-weight:900;margin:0 0 10px}.commands,.program{display:flex;gap:8px;flex-wrap:wrap;min-height:76px;border-radius:18px;padding:10px;background:rgba(2,6,23,.5);border:1px solid rgba(148,163,184,.18);margin-bottom:12px}.cmd,.step{border:1px solid rgba(148,163,184,.24);border-radius:14px;padding:10px 12px;font-weight:900;color:#f8fafc;cursor:pointer;background:linear-gradient(135deg,#1d4ed8,#0f172a);min-width:92px;text-align:center;box-shadow:0 8px 16px rgba(0,0,0,.18)}.cmd:hover,.step:hover{filter:brightness(1.1)}.cmd.turn{background:linear-gradient(135deg,#7c3aed,#1e1b4b)}.cmd.kick{background:linear-gradient(135deg,#f97316,#7c2d12)}.step{position:relative;background:linear-gradient(135deg,#0f766e,#0f172a)}.step:after{content:"×";position:absolute;top:-8px;right:-6px;width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:#ef4444;color:white;font-size:13px}.status{border-radius:18px;padding:12px;background:rgba(2,6,23,.62);border:1px solid rgba(148,163,184,.18);color:#e2e8f0;line-height:1.42;font-weight:800;min-height:74px}.hint{margin-top:12px;color:#cbd5e1;font-size:14px;line-height:1.45}.badge{display:inline-block;padding:4px 8px;border-radius:999px;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.3);color:#bae6fd;font-weight:900;font-size:12px;margin-right:4px}.flash{animation:flash .8s ease-in-out 3}@keyframes flash{50%{filter:brightness(1.65) saturate(1.4)}}
+.goalParty{
+  position:absolute;
+  inset:0;
+  z-index:20;
+  display:grid;
+  place-items:center;
+  pointer-events:none;
+  background:radial-gradient(circle at center,rgba(250,204,21,.20),transparent 45%);
+  animation:partyFade 2s forwards;
+}
+.goalPartyBox{
+  text-align:center;
+  padding:22px 28px;
+  border-radius:26px;
+  background:rgba(2,6,23,.82);
+  border:2px solid rgba(250,204,21,.75);
+  box-shadow:0 0 30px rgba(250,204,21,.65),0 0 80px rgba(56,189,248,.25);
+}
+.goalPartyBox .main{
+  font-size:clamp(38px,8vw,86px);
+  font-weight:1000;
+  letter-spacing:2px;
+  color:#facc15;
+  text-shadow:0 0 18px rgba(250,204,21,.9);
+}
+.goalPartyBox .sub{
+  margin-top:8px;
+  font-size:clamp(16px,3vw,28px);
+  font-weight:900;
+  color:#f8fafc;
+}
+@keyframes partyFade{0%{opacity:0;transform:scale(.92)}12%{opacity:1;transform:scale(1)}82%{opacity:1}100%{opacity:0}}@media(max-width:900px){.hero,.game{grid-template-columns:1fr}.board{min-height:360px}.btn{width:100%}.toolbar{align-items:stretch}.tabs{width:100%}.tab{flex:1;text-align:center}.commands,.program{min-height:68px}}
+</style>
+</head>
+<body>
+<div class="strip"></div>
+<div class="shell">
+<section class="hero">
+  <div class="card">
+    <div class="kicker">🏆 Copa dos Robôs • Duelo por turnos</div>
+    <h1>Robô contra Robô</h1>
+    <p>Dois alunos jogam no mesmo campo. Cada um programa até <strong>2 comandos por jogada</strong>. O Robô Azul defende a trave azul e ataca a trave vermelha. O Robô Vermelho defende a trave vermelha e ataca a trave azul.</p>
+  </div>
+  <div class="card scoreboard">
+    <div class="teamScore blue"><strong id="blueScore">0</strong><span>Azul</span></div>
+    <div class="versus">×</div>
+    <div class="teamScore red"><strong id="redScore">0</strong><span>Vermelho</span></div>
+  </div>
+</section>
+<section class="toolbar">
+  <div class="tabs" id="tabs"></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn gray" onclick="resetPoint()">Reiniciar ponto</button>
+    <button class="btn green" onclick="runTurn()">Executar jogada</button>
+  </div>
+</section>
+<section class="game">
+  <div class="boardWrap">
+    <div class="mission" id="mission"></div>
+    <div class="turnBox">
+      <div id="turnBadge" class="turnBadge blue">🔵 Vez do Robô Azul</div>
+      <div class="turnInfo">Monte até 2 comandos e execute. Depois passa a vez.</div>
+    </div>
+    <div class="board" id="board"><div class="circle"></div></div>
+  </div>
+  <div class="panel">
+    <h2 class="panelTitle">Blocos de comando</h2>
+    <div class="commands" id="commands"></div>
+    <h2 class="panelTitle">Jogada programada</h2>
+    <div class="program" id="program"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+      <button class="btn green" onclick="runTurn()">Executar jogada</button>
+      <button class="btn orange" onclick="showHint()">Dica</button>
+      <button class="btn redBtn" onclick="clearProgram()">Limpar jogada</button>
+    </div>
+    <div class="status" id="status">Toque nos blocos para montar a jogada do robô da vez.</div>
+    <div class="hint"><span class="badge">Frente</span> anda uma casa. <span class="badge">Direita/Esquerda</span> gira o corpo do robô. A <span class="badge">seta amarela</span> mostra a frente dele. <span class="badge">Chutar</span> empurra a bola apenas 1 quadrado na direção da seta.</div>
+  </div>
+</section>
+</div>
+<script>
+const phases=[
+{title:"Fase 1: campo aberto",mission:"Objetivo: pegar a bola no centro e atacar a trave adversária. Azul defende a trave azul e ataca a vermelha; Vermelho defende a vermelha e ataca a azul.",cols:7,rows:5,max:2,goalRows:[1,2,3],blueStart:{x:1,y:2,dir:"E"},redStart:{x:5,y:2,dir:"W"},ballStart:{x:3,y:2},obstacles:[],hint:"A bola está no centro. Use Frente para chegar nela, vire se necessário e chute olhando para o gol adversário."},
+{title:"Fase 2: marcação e corredores",mission:"Objetivo: usar as laterais para criar espaço e chutar a bola aos poucos. O gol adversário é identificado pela cor da trave.",cols:9,rows:5,max:2,goalRows:[1,2,3],blueStart:{x:1,y:4,dir:"E"},redStart:{x:7,y:0,dir:"W"},ballStart:{x:4,y:2},obstacles:[{x:3,y:2},{x:5,y:2},{x:4,y:3}],hint:"A bola está no centro, mas a entrada por baixo e pelos lados está bloqueada. Use a entrada de cima: chegue na casa acima da bola, vire para baixo e avance para dominar."},
+{title:"Fase 3: final tática",mission:"Objetivo: planejar jogadas curtas. Use a cor da trave para saber qual gol atacar e chute a bola um quadrado por vez.",cols:9,rows:7,max:2,goalRows:[2,3,4],blueStart:{x:1,y:5,dir:"E"},redStart:{x:7,y:1,dir:"W"},ballStart:{x:4,y:3},obstacles:[{x:2,y:2},{x:2,y:4},{x:4,y:1},{x:4,y:5},{x:6,y:2},{x:6,y:4}],hint:"A melhor jogada nem sempre é chutar. Às vezes é melhor virar e proteger a bola para o próximo turno."}
+];
+const labels={F:"⬆️ Frente",L:"↩️ Esquerda",R:"↪️ Direita",K:"⚽ Chutar"};
+const board=document.getElementById("board"),commandsEl=document.getElementById("commands"),programEl=document.getElementById("program"),statusEl=document.getElementById("status"),missionEl=document.getElementById("mission"),tabs=document.getElementById("tabs"),turnBadge=document.getElementById("turnBadge"),blueScoreEl=document.getElementById("blueScore"),redScoreEl=document.getElementById("redScore");
+let currentPhase=0,state={},program=[],currentPlayer="blue",running=false,score={blue:0,red:0};
+
+let audioCtx=null;
+function getAudioCtx(){
+  if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended") audioCtx.resume();
+  return audioCtx;
+}
+function beep(freq=440,dur=.08,type="sine",gain=.045){
+  const ctx=getAudioCtx();
+  const osc=ctx.createOscillator();
+  const g=ctx.createGain();
+  osc.type=type;
+  osc.frequency.value=freq;
+  g.gain.value=gain;
+  osc.connect(g);
+  g.connect(ctx.destination);
+  osc.start();
+  g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+dur);
+  osc.stop(ctx.currentTime+dur);
+}
+function playMoveSound(){beep(180,.045,"square",.030);setTimeout(()=>beep(240,.035,"square",.025),45)}
+function playTurnSound(){beep(320,.055,"triangle",.030)}
+function playKickSound(){beep(160,.045,"sawtooth",.040);setTimeout(()=>beep(520,.08,"triangle",.045),55)}
+function playStealSound(){beep(720,.07,"triangle",.05);setTimeout(()=>beep(420,.08,"square",.035),70)}
+function playGoalSound(){[260,330,392,523,659].forEach((f,i)=>setTimeout(()=>beep(f,.12,"triangle",.055),i*115))}
+function celebrateGoal(team){
+  const old=document.querySelector(".goalParty");
+  if(old) old.remove();
+  const el=document.createElement("div");
+  el.className="goalParty";
+  el.innerHTML=`<div class="goalPartyBox"><div class="main">GOOOOL!</div><div class="sub">${team==="blue"?"Robô Azul":"Robô Vermelho"} marcou! 🎉🤖⚽</div></div>`;
+  board.appendChild(el);
+  setTimeout(()=>el.remove(),2100);
+}
+function setPossession(team,msg){
+  state.blue.hasBall=false;
+  state.red.hasBall=false;
+  state[team].hasBall=true;
+  state.ball.carriedBy=team;
+  state.ball.x=state[team].x;
+  state.ball.y=state[team].y;
+  if(msg) setStatus(msg);
+}
+
+function loadPhase(i){currentPhase=i;score={blue:0,red:0};currentPlayer="blue";program=[];resetPositions();renderTabs();renderCommands();renderProgram();updateScore();updateTurn();renderBoard();setStatus("Novo jogo. Robô Azul começa.")}
+function resetPositions(){const p=phases[currentPhase];board.style.setProperty("--cols",p.cols);board.style.setProperty("--rows",p.rows);missionEl.innerHTML=`<strong>${p.title}</strong><br>${p.mission}`;state={blue:{...p.blueStart,hasBall:false},red:{...p.redStart,hasBall:false},ball:{...p.ballStart,carriedBy:null},traces:[]}}
+function resetPoint(){if(running)return;program=[];currentPlayer="blue";resetPositions();renderProgram();updateTurn();renderBoard();setStatus("Ponto reiniciado. Azul começa.")}
+function renderTabs(){tabs.innerHTML=phases.map((p,i)=>`<button class="tab ${i===currentPhase?'active':''}" onclick="loadPhase(${i})">Fase ${i+1}</button>`).join("")}
+function renderCommands(){commandsEl.innerHTML=["F","L","R","K"].map(c=>`<button class="cmd ${c==='K'?'kick':c==='L'||c==='R'?'turn':''}" onclick="addCommand('${c}')">${labels[c]}</button>`).join("")}
+function addCommand(c){if(running)return;const max=phases[currentPhase].max;if(program.length>=max){setStatus(`Cada jogada permite no máximo ${max} comandos.`);return}program.push(c);renderProgram()}
+function removeStep(i){if(running)return;program.splice(i,1);renderProgram()}
+function clearProgram(){if(running)return;program=[];renderProgram();setStatus("Jogada limpa. Escolha até 2 comandos.")}
+function renderProgram(){programEl.innerHTML=program.length?program.map((c,i)=>`<button class="step" onclick="removeStep(${i})">${i+1}. ${labels[c]}</button>`).join(""):`<div style="color:#94a3b8;font-weight:800;padding:12px">Nenhum comando escolhido.</div>`}
+function updateScore(){blueScoreEl.textContent=score.blue;redScoreEl.textContent=score.red}
+function updateTurn(){turnBadge.className="turnBadge "+currentPlayer;turnBadge.innerHTML=currentPlayer==="blue"?"🔵 Vez do Robô Azul":"🔴 Vez do Robô Vermelho"}
+function switchTurn(){currentPlayer=currentPlayer==="blue"?"red":"blue";program=[];renderProgram();updateTurn()}
+function renderBoard(){const p=phases[currentPhase];board.querySelectorAll(".thing,.goal,.trace,.shot").forEach(e=>e.remove());addGoal("left",p.goalRows);addGoal("right",p.goalRows);state.traces.forEach(t=>addTrace(t.x,t.y));p.obstacles.forEach(o=>addThing("obstacle",o.x,o.y));if(!state.ball.carriedBy)addThing("ball",state.ball.x,state.ball.y);addRobot("blue");addRobot("red")}
+function addGoal(side,rows){const el=document.createElement("div");el.className="goal "+side;el.style.setProperty("--y1",Math.min(...rows));el.style.setProperty("--h",rows.length);board.appendChild(el)}
+function addRobot(team){const r=state[team];const el=addThing(`robot ${team} dir-${r.dir} ${team===currentPlayer?'active':''}`,r.x,r.y);if(state.ball.carriedBy===team){const ball=document.createElement("div");ball.className="carry-ball";el.appendChild(ball)}return el}
+function addThing(cls,x,y){const el=document.createElement("div");el.className="thing "+cls;el.style.setProperty("--x",x);el.style.setProperty("--y",y);board.appendChild(el);return el}
+function addTrace(x,y){const el=document.createElement("div");el.className="trace";el.style.setProperty("--x",x);el.style.setProperty("--y",y);board.appendChild(el)}
+function setStatus(msg){statusEl.innerHTML=msg}
+function showHint(){setStatus("💡 "+phases[currentPhase].hint)}
+function turn(dir){const dirs=["N","E","S","W"],r=state[currentPlayer];let i=dirs.indexOf(r.dir);i=dir==="R"?(i+1)%4:(i+3)%4;r.dir=dirs[i];playTurnSound()}
+function offsetByDir(dir,a=1){const d={E:[a,0],W:[-a,0],N:[0,-a],S:[0,a]}[dir];return{dx:d[0],dy:d[1]}}
+function nextCell(team=currentPlayer){const r=state[team],d=offsetByDir(r.dir,1);return{x:r.x+d.dx,y:r.y+d.dy}}
+function isObstacle(x,y){return phases[currentPhase].obstacles.some(o=>o.x===x&&o.y===y)}
+function isInside(x,y){const p=phases[currentPhase];return x>=0&&y>=0&&x<p.cols&&y<p.rows}
+function otherTeam(team=currentPlayer){return team==="blue"?"red":"blue"}
+function canStealByContact(mover,other){return other.hasBall && Math.abs(mover.x-other.x)+Math.abs(mover.y-other.y)===1}
+
+function moveForward(){const r=state[currentPlayer],other=state[otherTeam()],n=nextCell();
+if(!isInside(n.x,n.y)||isObstacle(n.x,n.y)){setStatus("🚧 Movimento bloqueado. O robô não avançou.");playTurnSound();return}
+if(other.x===n.x&&other.y===n.y){
+  if(state.ball.carriedBy===otherTeam()||other.hasBall){
+    r.x=n.x;r.y=n.y;
+    setPossession(currentPlayer,"🤖 Roubo de bola! O robô passou por cima do adversário e tomou a bola.");
+    playStealSound();
+    return
+  }
+  setStatus("🛡️ O adversário bloqueou a passagem.");
+  playTurnSound();
+  return
+}
+state.traces.push({x:r.x,y:r.y});
+r.x=n.x;
+r.y=n.y;
+playMoveSound();
+if(canStealByContact(r,other)){
+  setPossession(currentPlayer,"🤖 Roubo de bola! Ao encostar no adversário, o robô tomou a bola.");
+  playStealSound();
+  return
+}
+if(!state.ball.carriedBy&&state.ball.x===r.x&&state.ball.y===r.y){
+  setPossession(currentPlayer,"⚽ Bola dominada. Ela agora fica na frente do robô.");
+  playStealSound();
+}} 
+function kick(){const r=state[currentPlayer],p=phases[currentPhase];if(state.ball.carriedBy!==currentPlayer){setStatus("❌ O robô só pode chutar quando está com a bola.");playTurnSound();return}
+const d=offsetByDir(r.dir,1),targetX=currentPlayer==="blue"?p.cols-1:0,ownX=currentPlayer==="blue"?0:p.cols-1;
+let nx=r.x+d.dx,ny=r.y+d.dy;
+if(!isInside(nx,ny)){setStatus("⚽ Chute para fora do campo. A bola continua com o robô.");playKickSound();return}
+drawShot(r.x,r.y,nx,ny);
+playKickSound();
+if(isObstacle(nx,ny)){setStatus("🚧 A bola bateu em uma barreira e ficou com o robô.");return}
+const opponent=state[otherTeam()];
+if(opponent.x===nx&&opponent.y===ny){
+  setPossession(otherTeam(),"🧤 A bola bateu no adversário. O outro robô ficou com a posse.");
+  playStealSound();
+  return
+}
+r.hasBall=false;state.ball.carriedBy=null;state.ball={x:nx,y:ny,carriedBy:null};
+if(nx===targetX&&p.goalRows.includes(ny)){
+  score[currentPlayer]++;updateScore();board.classList.add("flash");setTimeout(()=>board.classList.remove("flash"),1600);
+  playGoalSound();
+  celebrateGoal(currentPlayer);
+  setStatus(`🏆 GOOOOOL DO ROBÔ ${currentPlayer==="blue"?"AZUL":"VERMELHO"}! A torcida dos robôs foi à loucura!`);
+  setTimeout(()=>{const starter=otherTeam(currentPlayer);resetPositions();currentPlayer=starter;program=[];renderProgram();updateTurn();renderBoard();setStatus("Bola ao centro. O time que sofreu o gol reinicia.")},1800);
+  return
+}
+if(nx===ownX&&p.goalRows.includes(ny)){setStatus("⚠️ Cuidado: você chutou na direção da própria trave. A bola moveu 1 quadrado, mas não vale gol.");return}
+setStatus("⚽ Chute curto realizado. A bola andou 1 quadrado e ficou livre no campo.")} 
+function drawShot(x1,y1,x2,y2){const rect=board.getBoundingClientRect(),p=phases[currentPhase],ax=(x1+.5)*rect.width/p.cols,ay=(y1+.5)*rect.height/p.rows,bx=(x2+.5)*rect.width/p.cols,by=(y2+.5)*rect.height/p.rows,len=Math.hypot(bx-ax,by-ay),ang=Math.atan2(by-ay,bx-ax)*180/Math.PI,line=document.createElement("div");line.className="shot";line.style.left=ax+"px";line.style.top=ay+"px";line.style.width=len+"px";line.style.transform=`rotate(${ang}deg)`;board.appendChild(line);setTimeout(()=>line.remove(),650)}
+async function runTurn(){if(running)return;if(program.length===0){setStatus("Escolha 1 ou 2 comandos antes de executar.");return}running=true;setStatus("Executando jogada...");let goalBefore=score.blue+score.red;for(const c of program){if(c==="F")moveForward();if(c==="L")turn("L");if(c==="R")turn("R");if(c==="K")kick();renderBoard();await wait(480);if(score.blue+score.red>goalBefore)break}if(score.blue+score.red===goalBefore){switchTurn();setStatus("Jogada concluída. Agora é a vez do outro robô.")}running=false}
+function wait(ms){return new Promise(r=>setTimeout(r,ms))}
+loadPhase(0);
+</script>
+</body>
+</html>
